@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Online Bookstore - Home</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <a class="brand" href="index.html">Online <span>Bookstore</span></a>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="index.html" class="active" aria-current="page">Home</a></li>
+          <li><a href="catalog.php">Catalog</a></li>
+          <li><a href="about_us.php">About Us</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-content">
+        <h1>Welcome to Online Bookstore</h1>
+        <div class="ornament" aria-hidden="true"><span></span></div>
+        <p>Discover a world where every page tells a story and every book is an adventure.</p>
+        <a href="catalog.php" class="modern-button">Explore Our Collection</a>
+      </div>
+    </section>
+
+    <!-- Intro Section -->
+    <section class="section">
+      <h2>Our Passion for Books</h2>
+      <p class="lead">
+        At Online Bookstore, we live and breathe literature. Our carefully curated selection spans timeless classics, modern masterpieces, and everything in between. Join us and start your next great adventure today.
+      </p>
+    </section>
+
+    <!-- Contact Form Section -->
+    <section class="section">
+      <h2>Contact Us</h2>
+      <div class="contact-form">
+        <form id="contactForm" onsubmit="return validateForm();">
+          <div class="form-group">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" placeholder="Your Name">
+          </div>
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="Your Email">
+          </div>
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" placeholder="Your Message"></textarea>
+          </div>
+          <button type="submit" class="modern-button">Submit</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <span class="brand">Online <span>Bookstore</span></span>
+      <p>&copy; 2025 Online Bookstore. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <script src="js/validate.js"></script>
+</body>
+</html>

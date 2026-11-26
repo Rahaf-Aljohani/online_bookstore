@@ -1,0 +1,469 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600&display=swap');
+
+/* ===== Colors & fonts ===== */
+:root {
+  --bg: #0F1420;
+  --surface: #171E2E;
+  --border: #263047;
+  --border-strong: #3A4560;
+  --text: #EDE6D6;
+  --muted: #A8A190;
+  --gold: #D4AF6A;
+  --gold-light: #E8C98E;
+  --danger: #E0857A;
+  --serif: 'DM Serif Display', Georgia, serif;
+  --sans: 'Inter', Arial, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  line-height: 1.6;
+}
+
+a { color: var(--gold); }
+a:hover { color: var(--gold-light); }
+img { max-width: 100%; display: block; }
+
+h1, h2, h3 {
+  font-family: var(--serif);
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ===== Header ===== */
+header {
+  border-bottom: 1px solid var(--border);
+  padding: 22px 24px;
+  text-align: center;
+}
+
+.header-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.brand,
+.site-title,
+header h1 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 26px;
+  font-weight: 400;
+  color: var(--text);
+  text-decoration: none;
+}
+.brand:hover { color: var(--text); }
+.brand span { color: var(--gold); }
+
+nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 30px;
+}
+
+/* Pages that still use the old header (title above the menu) */
+header h1 + nav ul,
+.site-title + nav ul { margin-top: 12px; }
+
+nav ul li a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  transition: color 0.2s ease;
+}
+nav ul li a:hover,
+nav ul li a.active { color: var(--gold); }
+
+/* ===== Buttons ===== */
+.modern-button,
+.details-button,
+.view-details-button,
+.add-to-cart {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 22px;
+  background: var(--gold);
+  color: var(--bg);
+  border: 1px solid var(--gold);
+  border-radius: 4px;
+  font-family: var(--sans);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+.modern-button:hover,
+.details-button:hover,
+.view-details-button:hover,
+.add-to-cart:hover {
+  background: var(--gold-light);
+  border-color: var(--gold-light);
+  color: var(--bg);
+}
+
+.button-outline {
+  background: transparent;
+  color: var(--gold);
+}
+.button-outline:hover {
+  background: rgba(212, 175, 106, 0.1);
+  color: var(--gold-light);
+}
+
+.delete-button {
+  min-height: 44px;
+  padding: 0 14px;
+  background: transparent;
+  border: 1px solid var(--danger);
+  border-radius: 4px;
+  color: var(--danger);
+  font-family: var(--sans);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+.delete-button:hover { background: rgba(224, 133, 122, 0.12); }
+
+.cancel-button {
+  min-height: 44px;
+  padding: 0 18px;
+  background: transparent;
+  border: 1px solid var(--border-strong);
+  border-radius: 4px;
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.cancel-button:hover { border-color: var(--muted); }
+
+/* ===== Gold divider ===== */
+.ornament {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.ornament::before,
+.ornament::after {
+  content: "";
+  width: 48px;
+  height: 1px;
+  background: var(--gold);
+}
+.ornament span {
+  width: 8px;
+  height: 8px;
+  border: 1.5px solid var(--gold);
+  transform: rotate(45deg);
+}
+
+/* ===== Hero (home page) ===== */
+.hero {
+  position: relative;
+  min-height: 70vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 24px;
+  text-align: center;
+  background: url('../images/banner2.jpg') center / cover no-repeat;
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 20, 32, 0.82);
+}
+.hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 760px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+.hero-content h1 {
+  margin: 0;
+  font-size: clamp(40px, 6vw, 60px);
+}
+.hero-content p {
+  margin: 0;
+  font-size: 18px;
+  color: var(--muted);
+}
+
+/* ===== Page heading (catalog) ===== */
+.page-head {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 64px 24px 44px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  text-align: center;
+}
+.page-head h1 {
+  margin: 0;
+  font-size: clamp(40px, 5vw, 56px);
+}
+.page-head p {
+  margin: 0;
+  max-width: 520px;
+  font-size: 17px;
+  color: var(--muted);
+}
+
+.toolbar {
+  margin-top: 12px;
+  width: 100%;
+  max-width: 560px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.search {
+  flex: 1 1 300px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+.search:focus-within { border-color: var(--gold); }
+.search input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 15px;
+}
+.search input::placeholder { color: var(--muted); }
+
+/* ===== Book grid ===== */
+.book-list {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 24px 72px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 24px;
+}
+
+.book {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-align: left;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+.book:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-3px);
+}
+.book img {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  border: 1px solid var(--border-strong);
+  border-radius: 3px;
+}
+.book h3 {
+  margin: 10px 0 0;
+  font-size: 21px;
+}
+.book p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+.book .price {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--gold);
+}
+
+.book-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 6px;
+}
+.book-actions .view-details-button { flex: 1; }
+
+.empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  color: var(--muted);
+}
+
+/* ===== Sections (home, about) ===== */
+.section {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 72px 24px;
+}
+.section h2 {
+  margin: 0 0 32px;
+  text-align: center;
+  font-size: clamp(32px, 4vw, 44px);
+}
+.section p { color: var(--muted); }
+.lead {
+  max-width: 800px;
+  margin: 0 auto;
+  text-align: center;
+  font-size: 17px;
+}
+
+/* Older classes still used on some pages */
+.intro {
+  padding: 50px 24px;
+  text-align: center;
+  background: var(--surface);
+}
+.bestsellers {
+  padding: 40px 24px;
+  text-align: center;
+}
+
+/* ===== Contact form ===== */
+.contact-form {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 28px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+.form-group { margin-bottom: 18px; }
+.form-group label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text);
+}
+.form-group input,
+.form-group textarea,
+.form-group select {
+  width: 100%;
+  padding: 12px 14px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 15px;
+}
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+  outline: none;
+  border-color: var(--gold);
+}
+.form-group input::placeholder,
+.form-group textarea::placeholder { color: var(--muted); }
+.form-group textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+/* ===== Delete confirmation modal ===== */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(5, 8, 14, 0.75);
+}
+.modal-content {
+  width: 100%;
+  max-width: 360px;
+  padding: 28px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  text-align: center;
+}
+.modal-content h3 {
+  margin: 0 0 8px;
+  font-size: 26px;
+}
+.modal-content p {
+  margin: 0;
+  color: var(--muted);
+}
+.modal-buttons {
+  margin-top: 24px;
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
+/* ===== Footer ===== */
+footer {
+  border-top: 1px solid var(--border);
+  padding: 26px 24px;
+  text-align: center;
+  font-size: 14px;
+  color: var(--muted);
+}
+footer p { margin: 0; }
+.footer-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+footer .brand { font-size: 19px; }
