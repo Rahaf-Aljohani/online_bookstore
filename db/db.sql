@@ -1,8 +1,8 @@
--- Create the database if it doesn't already exist
+
 CREATE DATABASE IF NOT EXISTS bookstoredb;
 USE bookstoredb;
 
--- Create the 'books' table
+
 CREATE TABLE IF NOT EXISTS books (
     book_id INT AUTO_INCREMENT PRIMARY KEY,
     title VARCHAR(255) NOT NULL,
@@ -13,7 +13,7 @@ CREATE TABLE IF NOT EXISTS books (
     image VARCHAR(255)
 );
 
--- Populate the 'books' table with some sample records
+
 INSERT INTO books (title, author, genre, description, price, image) VALUES
 ('The Great Gatsby', 'F. Scott Fitzgerald', 'Fiction', 'A novel set in the Roaring Twenties.', 10.99, 'images/book1.jpg'),
 ('1984', 'George Orwell', 'Dystopian', 'A dystopian social science fiction novel about surveillance and control.', 12.50, 'images/book2.jpg'),
