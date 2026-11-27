@@ -1,7 +1,7 @@
 <?php
 $error = "";
 
-// If the form is submitted, process the data
+
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     // Retrieve form data
     $title       = trim($_POST['title']);
@@ -9,21 +9,21 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $genre       = $_POST['genre'];
     $description = trim($_POST['description']);
     $price       = $_POST['price'];
-    $image       = trim($_POST['image']);  // e.g., "images/book1.jpg"
+    $image       = trim($_POST['image']);  
 
-    // Create database connection
+  
     $conn = new mysqli("localhost", "root", "", "bookstoredb");
     if ($conn->connect_error) {
         die("Connection failed: " . $conn->connect_error);
     }
 
-    // Prepare the INSERT statement
+ 
     $stmt = $conn->prepare("INSERT INTO books (title, author, genre, description, price, image)
                             VALUES (?, ?, ?, ?, ?, ?)");
     // Bind parameters (s = string, d = double/float)
     $stmt->bind_param("ssssds", $title, $author, $genre, $description, $price, $image);
 
-    // Execute and check for success
+    
     if ($stmt->execute()) {
         $stmt->close();
         $conn->close();
