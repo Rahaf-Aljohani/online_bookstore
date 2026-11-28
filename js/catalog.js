@@ -1,4 +1,4 @@
-// Show the modal and store the book ID in a hidden form field
+
 function openModal(bookId) {
     document.getElementById('deleteBookId').value = bookId;
     document.getElementById('confirmModal').style.display = 'flex';
