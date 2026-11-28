@@ -13,14 +13,14 @@ if ($conn->connect_error) {
     die("Connection failed: " . $conn->connect_error);
 }
 
-// Prepare and execute the DELETE statement
+
 $stmt = $conn->prepare("DELETE FROM books WHERE book_id = ?");
 $stmt->bind_param("i", $book_id);
 
 if ($stmt->execute()) {
     $stmt->close();
     $conn->close();
-    // Redirect back to the catalog after deletion
+   
     header("Location: catalog.php");
     exit();
 }
